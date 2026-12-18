@@ -1,0 +1,49 @@
+{
+  "name": "@freellmapi/monorepo",
+  "private": true,
+  "workspaces": [
+    "shared",
+    "server",
+    "client",
+    "cli"
+  ],
+  "scripts": {
+    "dev": "npm exec -w @freellmapi/client -- vite build && npm run dev -w @freellmapi/server",
+    "start": "node server/dist/index.js",
+    "dev:lan": "npm run build -w @freellmapi/client && HOST=0.0.0.0 npm run dev -w @freellmapi/server",
+    "test": "npm run test:bootstrap && npm run test:hooks && npm run test:docker && npm run test -w @freellmapi/server && npm run test -w freellmapi && npm run test -w @freellmapi/client --if-present",
+    "test:bootstrap": "node --test scripts/dev-bootstrap.test.mjs",
+    "test:hooks": "node --test .claude/hooks/contributing-check.test.mjs",
+    "test:docker": "node --test scripts/docker-entrypoint.test.mjs",
+    "build": "npm run build -w @freellmapi/server && npm run build -w freellmapi && npm run build -w @freellmapi/client",
+    "lint": "npm run lint -w @freellmapi/server && npm run lint -w freellmapi",
+    "build:server": "npm run build -w @freellmapi/server",
+    "test:migrations": "npm run test:migrations -w @freellmapi/server",
+    "desktop:dev": "npm run build -w @freellmapi/client && npm --prefix desktop run dev",
+    "desktop:dist": "npm run build -w @freellmapi/client && npm --prefix desktop run dist",
+    "desktop:dist:mac:x64": "npm run build -w @freellmapi/client && npm --prefix desktop run dist:mac:x64",
+    "desktop:dist:win": "npm run build -w @freellmapi/client && npm --prefix desktop run dist:win",
+    "desktop:dist:linux": "npm run build -w @freellmapi/client && npm --prefix desktop run dist:linux",
+    "db:migration:up": "npm run db:migration:up -w @freellmapi/server",
+    "db:migration:down": "npm run db:migration:down -w @freellmapi/server",
+    "db:migration:fresh": "npm run db:migration:fresh -w @freellmapi/server",
+    "db:migration:status": "npm run db:migration:status -w @freellmapi/server",
+    "db:migration:create": "npm run db:migration:create -w @freellmapi/server"
+  },
+  "devDependencies": {
+    "jsdom": "^27.4.0"
+  },
+  "engines": {
+    "node": ">=20.18.0 <25.0.0",
+    "npm": ">=10.0.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "msw@2.14.6": true
+  },
+  "dependencies": {
+    "@firebase/eslint-plugin-security-rules": "^0.0.2",
+    "firebase": "^13.5.0",
+    "firebase-admin": "^14.6.0"
+  }
+}

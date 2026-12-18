@@ -1,0 +1,8 @@
+{
+  "name": "FreeLLMAPI-12.5",
+  "description": "Unified OpenAI-compatible and Anthropic-compatible LLM router, fallback gateway, and playground.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
